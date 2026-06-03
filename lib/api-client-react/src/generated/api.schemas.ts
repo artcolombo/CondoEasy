@@ -119,6 +119,15 @@ export const LancamentoCategoria = {
   outros: 'outros',
 } as const;
 
+export type LancamentoStatusAuditoria = typeof LancamentoStatusAuditoria[keyof typeof LancamentoStatusAuditoria];
+
+
+export const LancamentoStatusAuditoria = {
+  pendente: 'pendente',
+  conciliado: 'conciliado',
+  divergente: 'divergente',
+} as const;
+
 export interface Lancamento {
   id: number;
   extratoId: number;
@@ -128,10 +137,15 @@ export interface Lancamento {
   valor: number;
   tipo: LancamentoTipo;
   categoria: LancamentoCategoria;
+  statusAuditoria: LancamentoStatusAuditoria;
+  /** @nullable */
+  comprovanteUrl?: string | null;
+  /** @nullable */
+  comprovanteValor?: number | null;
   /** @nullable */
   observacao?: string | null;
-  flagDuplicata?: boolean;
-  flagAtipico?: boolean;
+  flagDuplicata: boolean;
+  flagAtipico: boolean;
   createdAt: string;
 }
 
@@ -165,8 +179,20 @@ export const LancamentoUpdateCategoria = {
   outros: 'outros',
 } as const;
 
+export type LancamentoUpdateStatusAuditoria = typeof LancamentoUpdateStatusAuditoria[keyof typeof LancamentoUpdateStatusAuditoria];
+
+
+export const LancamentoUpdateStatusAuditoria = {
+  pendente: 'pendente',
+  conciliado: 'conciliado',
+  divergente: 'divergente',
+} as const;
+
 export interface LancamentoUpdate {
   categoria?: LancamentoUpdateCategoria;
+  statusAuditoria?: LancamentoUpdateStatusAuditoria;
+  comprovanteUrl?: string;
+  comprovanteValor?: number;
   observacao?: string;
   flagDuplicata?: boolean;
   flagAtipico?: boolean;
@@ -187,7 +213,8 @@ export interface Sumario {
   totalExtratos: number;
   duplicatasCount: number;
   atipicoCount: number;
-  semDocumentoCount: number;
+  semComprovanteCount: number;
+  divergentesCount: number;
   distribuicaoCategorias: CategoriaTotalItem[];
 }
 
@@ -198,5 +225,40 @@ export interface Relatorio {
   atipicos: Lancamento[];
   semDocumento: Lancamento[];
   resumo: Sumario;
+}
+
+export type AlertaTipo = typeof AlertaTipo[keyof typeof AlertaTipo];
+
+
+export const AlertaTipo = {
+  sem_comprovante: 'sem_comprovante',
+  valor_divergente: 'valor_divergente',
+  duplicata: 'duplicata',
+  atipico: 'atipico',
+} as const;
+
+export interface Alerta {
+  tipo: AlertaTipo;
+  mensagem: string;
+  count: number;
+  lancamentos?: Lancamento[];
+}
+
+export interface UploadUrlRequest {
+  /** @minLength 1 */
+  name: string;
+  /** @minimum 1 */
+  size: number;
+  /** @minLength 1 */
+  contentType: string;
+}
+
+export interface UploadUrlResponse {
+  uploadURL: string;
+  objectPath: string;
+}
+
+export interface ErrorEnvelope {
+  error: string;
 }
 

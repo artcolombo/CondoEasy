@@ -6,9 +6,13 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { LancamentoUpdateCategoria } from './lancamentoUpdateCategoria';
+import type { LancamentoUpdateStatusAuditoria } from './lancamentoUpdateStatusAuditoria';
 
 export interface LancamentoUpdate {
   categoria?: LancamentoUpdateCategoria;
+  statusAuditoria?: LancamentoUpdateStatusAuditoria;
+  comprovanteUrl?: string;
+  comprovanteValor?: number;
   observacao?: string;
   flagDuplicata?: boolean;
   flagAtipico?: boolean;

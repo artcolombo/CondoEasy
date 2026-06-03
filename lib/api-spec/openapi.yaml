@@ -18,6 +18,8 @@ tags:
     description: Financial transactions
   - name: relatorios
     description: Audit reports and summaries
+  - name: Storage
+    description: Object storage upload and serving endpoints.
 
 paths:
   /healthz:
@@ -294,6 +296,110 @@ paths:
                 items:
                   $ref: "#/components/schemas/CategoriaTotalItem"
 
+  /auditorias/{auditoriaId}/alertas:
+    get:
+      operationId: getAlertas
+      tags: [relatorios]
+      summary: Get all active audit alerts for an auditoria
+      parameters:
+        - name: auditoriaId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of active alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Alerta"
+
+  /storage/uploads/request-url:
+    post:
+      tags: [Storage]
+      operationId: requestUploadUrl
+      summary: Request a presigned URL for file upload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadUrlRequest"
+      responses:
+        "200":
+          description: Presigned upload URL generated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadUrlResponse"
+        "400":
+          description: Missing or invalid required fields.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "500":
+          description: Failed to generate upload URL.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
+  /storage/public-objects/{filePath}:
+    get:
+      tags: [Storage]
+      operationId: getPublicObject
+      summary: Serve a public asset from PUBLIC_OBJECT_SEARCH_PATHS
+      parameters:
+        - name: filePath
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Object content streamed with correct Content-Type.
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+        "404":
+          description: File not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
+  /storage/objects/{objectPath}:
+    get:
+      tags: [Storage]
+      operationId: getStorageObject
+      summary: Serve an object entity from PRIVATE_OBJECT_DIR
+      parameters:
+        - name: objectPath
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Object content streamed with correct Content-Type.
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+        "404":
+          description: Object not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+
 components:
   schemas:
     HealthStatus:
@@ -420,7 +526,7 @@ components:
 
     Lancamento:
       type: object
-      required: [id, extratoId, auditoriaId, data, historico, valor, tipo, categoria, createdAt]
+      required: [id, extratoId, auditoriaId, data, historico, valor, tipo, categoria, statusAuditoria, flagDuplicata, flagAtipico, createdAt]
       properties:
         id:
           type: integer
@@ -440,6 +546,13 @@ components:
         categoria:
           type: string
           enum: [agua, energia, elevadores, limpeza, seguranca, manutencao, tributos, fornecedores, folha_pagamento, outros]
+        statusAuditoria:
+          type: string
+          enum: [pendente, conciliado, divergente]
+        comprovanteUrl:
+          type: ["string", "null"]
+        comprovanteValor:
+          type: ["number", "null"]
         observacao:
           type: ["string", "null"]
         flagDuplicata:
@@ -472,6 +585,13 @@ components:
         categoria:
           type: string
           enum: [agua, energia, elevadores, limpeza, seguranca, manutencao, tributos, fornecedores, folha_pagamento, outros]
+        statusAuditoria:
+          type: string
+          enum: [pendente, conciliado, divergente]
+        comprovanteUrl:
+          type: string
+        comprovanteValor:
+          type: number
         observacao:
           type: string
         flagDuplicata:
@@ -481,7 +601,7 @@ components:
 
     Sumario:
       type: object
-      required: [totalLancamentos, totalCreditos, totalDebitos, saldo, totalExtratos, duplicatasCount, atipicoCount, semDocumentoCount, distribuicaoCategorias]
+      required: [totalLancamentos, totalCreditos, totalDebitos, saldo, totalExtratos, duplicatasCount, atipicoCount, semComprovanteCount, divergentesCount, distribuicaoCategorias]
       properties:
         totalLancamentos:
           type: integer
@@ -497,7 +617,9 @@ components:
           type: integer
         atipicoCount:
           type: integer
-        semDocumentoCount:
+        semComprovanteCount:
+          type: integer
+        divergentesCount:
           type: integer
         distribuicaoCategorias:
           type: array
@@ -540,3 +662,50 @@ components:
             $ref: "#/components/schemas/Lancamento"
         resumo:
           $ref: "#/components/schemas/Sumario"
+
+    Alerta:
+      type: object
+      required: [tipo, mensagem, count]
+      properties:
+        tipo:
+          type: string
+          enum: [sem_comprovante, valor_divergente, duplicata, atipico]
+        mensagem:
+          type: string
+        count:
+          type: integer
+        lancamentos:
+          type: array
+          items:
+            $ref: "#/components/schemas/Lancamento"
+
+    UploadUrlRequest:
+      type: object
+      required: [name, size, contentType]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        size:
+          type: integer
+          minimum: 1
+        contentType:
+          type: string
+          minLength: 1
+
+    UploadUrlResponse:
+      type: object
+      required: [uploadURL, objectPath]
+      properties:
+        uploadURL:
+          type: string
+          format: uri
+        objectPath:
+          type: string
+
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string

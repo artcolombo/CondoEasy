@@ -1,0 +1,3 @@
+- [Orval query-param collision](orval-query-param-collision.md) — inline query params on GET operations cause TS2308 collision between api.ts Zod schemas and generated types; remove inline query params from the operation.
+- [Workflow port detection timing](workflow-port-timing.md) — Vite may report "ready" but the workflow health check fires before the port binds; kill any lingering process on the port before restarting the workflow.
+- [Object storage lib composite](object-storage-composite.md) — lib/object-storage-web needs composite:true in tsconfig; artifacts reference it via pnpm only (not tsc project references), so remove it from artifact tsconfig references.

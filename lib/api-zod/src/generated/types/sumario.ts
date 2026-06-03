@@ -15,6 +15,7 @@ export interface Sumario {
   totalExtratos: number;
   duplicatasCount: number;
   atipicoCount: number;
-  semDocumentoCount: number;
+  semComprovanteCount: number;
+  divergentesCount: number;
   distribuicaoCategorias: CategoriaTotalItem[];
 }

@@ -6,10 +6,13 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './alerta';
+export * from './alertaTipo';
 export * from './auditoria';
 export * from './auditoriaInput';
 export * from './auditoriaStatus';
 export * from './categoriaTotalItem';
+export * from './errorEnvelope';
 export * from './extrato';
 export * from './extratoComLancamentos';
 export * from './extratoComLancamentosStatus';
@@ -20,8 +23,12 @@ export * from './lancamento';
 export * from './lancamentoCategoria';
 export * from './lancamentoInput';
 export * from './lancamentoInputTipo';
+export * from './lancamentoStatusAuditoria';
 export * from './lancamentoTipo';
 export * from './lancamentoUpdate';
 export * from './lancamentoUpdateCategoria';
+export * from './lancamentoUpdateStatusAuditoria';
 export * from './relatorio';
 export * from './sumario';
+export * from './uploadUrlRequest';
+export * from './uploadUrlResponse';

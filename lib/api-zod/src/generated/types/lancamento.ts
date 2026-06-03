@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { LancamentoCategoria } from './lancamentoCategoria';
+import type { LancamentoStatusAuditoria } from './lancamentoStatusAuditoria';
 import type { LancamentoTipo } from './lancamentoTipo';
 
 export interface Lancamento {
@@ -17,9 +18,14 @@ export interface Lancamento {
   valor: number;
   tipo: LancamentoTipo;
   categoria: LancamentoCategoria;
+  statusAuditoria: LancamentoStatusAuditoria;
+  /** @nullable */
+  comprovanteUrl?: string | null;
+  /** @nullable */
+  comprovanteValor?: number | null;
   /** @nullable */
   observacao?: string | null;
-  flagDuplicata?: boolean;
-  flagAtipico?: boolean;
+  flagDuplicata: boolean;
+  flagAtipico: boolean;
   createdAt: Date;
 }

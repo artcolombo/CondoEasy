@@ -4,6 +4,7 @@ import auditoriasRouter from "./auditorias";
 import extratosRouter from "./extratos";
 import lancamentosRouter from "./lancamentos";
 import relatoriosRouter from "./relatorios";
+import storageRouter from "./storage";
 
 const router: IRouter = Router();
 
@@ -12,5 +13,6 @@ router.use(auditoriasRouter);
 router.use(extratosRouter);
 router.use(lancamentosRouter);
 router.use(relatoriosRouter);
+router.use(storageRouter);
 
 export default router;
