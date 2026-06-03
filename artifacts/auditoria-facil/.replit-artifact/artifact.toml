@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Auditoria Fácil Condomínios"
+version = "1.0.0"
+id = "artifacts/auditoria-facil"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20485
+
+[services.development]
+run = "pnpm --filter @workspace/auditoria-facil run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/auditoria-facil", "run", "build" ]
+publicDir = "artifacts/auditoria-facil/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20485"
+BASE_PATH = "/"

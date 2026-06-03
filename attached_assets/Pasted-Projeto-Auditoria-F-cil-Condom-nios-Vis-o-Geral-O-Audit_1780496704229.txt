@@ -1,0 +1,286 @@
+Projeto Auditoria Fácil Condomínios
+
+Visão Geral
+
+O Auditoria Fácil Condomínios é uma plataforma web desenvolvida para automatizar a análise de documentos financeiros e auxiliar síndicos, conselhos fiscais, administradoras e auditorias independentes na conferência de prestações de contas condominiais.
+
+O objetivo principal é reduzir o tempo gasto com conferências manuais, aumentar a transparência da gestão financeira e identificar inconsistências que poderiam passar despercebidas em análises convencionais.
+
+A plataforma utiliza tecnologias de processamento de documentos, extração de dados de PDFs, conciliação financeira e inteligência artificial para transformar documentos financeiros em informações organizadas, auditáveis e de fácil interpretação.
+
+---
+
+Problema que o Projeto Resolve
+
+Atualmente, a análise de prestações de contas em condomínios é realizada de forma predominantemente manual.
+
+Conselheiros fiscais e síndicos frequentemente precisam analisar:
+
+- Extratos bancários.
+- Comprovantes de pagamento.
+- Notas fiscais.
+- Boletos.
+- Contratos.
+- Balancetes.
+- Relatórios financeiros.
+
+Esse processo demanda muitas horas de trabalho e está sujeito a:
+
+- Erros humanos.
+- Omissões.
+- Dificuldade de rastreamento.
+- Falta de padronização.
+- Baixa transparência.
+
+Em condomínios de médio e grande porte, uma única prestação de contas pode conter centenas de documentos.
+
+O Auditoria Fácil Condomínios busca transformar esse processo em uma análise automatizada, rápida e padronizada.
+
+---
+
+Objetivos do Projeto
+
+Objetivo Geral
+
+Automatizar a auditoria financeira de condomínios por meio da análise inteligente de documentos.
+
+Objetivos Específicos
+
+- Extrair informações de documentos PDF.
+- Organizar lançamentos financeiros.
+- Gerar planilhas automáticas.
+- Conciliar extratos bancários com comprovantes.
+- Identificar inconsistências.
+- Gerar relatórios de auditoria.
+- Fornecer indicadores financeiros para síndicos e conselhos fiscais.
+
+---
+
+Público-Alvo
+
+O sistema foi concebido para atender:
+
+Síndicos
+
+Necessitam acompanhar a movimentação financeira do condomínio e validar prestações de contas.
+
+Conselhos Fiscais
+
+Precisam verificar a regularidade dos pagamentos e a documentação de suporte.
+
+Administradoras
+
+Podem utilizar a plataforma para acelerar processos internos de conferência.
+
+Auditorias Independentes
+
+Podem reduzir significativamente o tempo de análise documental.
+
+Condomínios de Pequeno e Médio Porte
+
+Que não possuem sistemas avançados de auditoria financeira.
+
+---
+
+Funcionalidades da Primeira Versão (MVP)
+
+Upload de Extratos Bancários
+
+O usuário realiza o envio de um arquivo PDF contendo o extrato bancário.
+
+O sistema realiza:
+
+- Leitura automática.
+- Identificação dos lançamentos.
+- Organização das movimentações.
+
+---
+
+Extração de Dados
+
+O sistema extrai:
+
+- Data.
+- Histórico.
+- Valor.
+- Tipo da movimentação.
+
+Transformando dados não estruturados em uma base organizada.
+
+---
+
+Exportação para Excel
+
+Após o processamento, o usuário poderá baixar uma planilha contendo todos os lançamentos identificados.
+
+---
+
+Classificação Automática
+
+As despesas serão agrupadas em categorias como:
+
+- Água.
+- Energia.
+- Elevadores.
+- Limpeza.
+- Segurança.
+- Manutenção.
+- Tributos.
+- Fornecedores.
+
+---
+
+Evolução do Projeto
+
+Conciliação Automática
+
+O usuário enviará:
+
+- Extrato bancário.
+- Comprovantes de pagamento.
+
+O sistema verificará automaticamente:
+
+- Se cada lançamento possui documento correspondente.
+- Se existem pagamentos sem comprovantes.
+- Se existem comprovantes sem movimentação bancária.
+
+---
+
+Relatório de Auditoria
+
+Ao final do processamento, será gerado um relatório contendo:
+
+Pagamentos sem comprovação
+
+Lista de movimentações que não possuem documentos de suporte.
+
+Divergências de valores
+
+Diferenças entre extrato e comprovante.
+
+Duplicidades
+
+Possíveis pagamentos repetidos.
+
+Gastos Atípicos
+
+Despesas significativamente superiores à média histórica.
+
+---
+
+Inteligência Artificial
+
+Nas versões futuras, a plataforma utilizará IA para gerar análises automáticas.
+
+Exemplo:
+
+"Foi identificado aumento de 42% nos gastos de manutenção em comparação com a média dos últimos 12 meses."
+
+"Existem três pagamentos sem documentação comprobatória."
+
+"O contrato de manutenção dos elevadores vence em 45 dias."
+
+---
+
+Tecnologias Utilizadas
+
+Backend
+
+Python
+
+FastAPI
+
+---
+
+Processamento de PDFs
+
+pdfplumber
+
+OCR para documentos digitalizados
+
+---
+
+Manipulação de Dados
+
+Pandas
+
+OpenPyXL
+
+---
+
+Banco de Dados
+
+SQLite na fase inicial.
+
+Possibilidade de migração para PostgreSQL.
+
+---
+
+Frontend
+
+HTML
+
+CSS
+
+Bootstrap
+
+JavaScript
+
+---
+
+Benefícios Esperados
+
+Redução de Tempo
+
+Processos que atualmente levam horas poderão ser concluídos em poucos minutos.
+
+---
+
+Maior Transparência
+
+Facilidade para prestação de contas aos condôminos.
+
+---
+
+Redução de Erros
+
+Diminuição de falhas decorrentes de conferências manuais.
+
+---
+
+Segurança Financeira
+
+Maior capacidade de detectar inconsistências.
+
+---
+
+Apoio à Governança
+
+Fortalecimento do papel do conselho fiscal e da fiscalização interna.
+
+---
+
+Modelo de Negócio
+
+Plano Básico
+
+Upload de extratos e exportação para Excel.
+
+---
+
+Plano Profissional
+
+Conciliação entre extratos e comprovantes.
+
+---
+
+Plano Auditoria
+
+Relatórios inteligentes, indicadores financeiros e análise por inteligência artificial.
+
+---
+
+Conclusão
+
+O Auditoria Fácil Condomínios propõe a modernização dos processos de auditoria condominial por meio da automação documental e da inteligência artificial. A plataforma busca transformar uma atividade tradicionalmente manual em um processo rápido, padronizado e confiável, proporcionando maior transparência, eficiência operacional e segurança para síndicos, conselhos fiscais, administradoras e condôminos.
