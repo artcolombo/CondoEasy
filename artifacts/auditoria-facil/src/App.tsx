@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/Dashboard";
 import AuditoriasList from "@/pages/AuditoriasList";
 import AuditoriaDetail from "@/pages/AuditoriaDetail";
+import ConexoesBancarias from "@/pages/ConexoesBancarias";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -23,6 +24,7 @@ function Router() {
         <Route path="/" component={Dashboard} />
         <Route path="/auditorias" component={AuditoriasList} />
         <Route path="/auditorias/:id" component={AuditoriaDetail} />
+        <Route path="/conexoes-bancarias" component={ConexoesBancarias} />
         <Route component={NotFound} />
       </Switch>
     </AppLayout>
