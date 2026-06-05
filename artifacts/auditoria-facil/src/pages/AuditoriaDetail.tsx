@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatCard } from "@/components/ui/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowDownRight, ArrowUpRight, Upload, Scale, AlertTriangle, FileText, BarChart3, ListTree } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Upload, Scale, AlertTriangle, FileText, BarChart3, ListTree, HardHat } from "lucide-react";
 import { formatCurrency, STATUS_DISPLAY } from "@/lib/constants";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -15,6 +15,7 @@ import { ExtratosList } from "@/components/auditoria/ExtratosList";
 import { LancamentosTable } from "@/components/auditoria/LancamentosTable";
 import { RelatorioView } from "@/components/auditoria/RelatorioView";
 import { CategoryChart } from "@/components/auditoria/CategoryChart";
+import { ObrasTab } from "@/components/auditoria/ObrasTab";
 
 export default function AuditoriaDetail() {
   const { id } = useParams();
@@ -110,8 +111,9 @@ export default function AuditoriaDetail() {
       </div>
 
       <Tabs defaultValue="lancamentos" className="w-full">
-        <TabsList className="grid w-full grid-cols-4 lg:w-[600px] mb-6">
+        <TabsList className="grid w-full grid-cols-5 lg:w-[750px] mb-6">
           <TabsTrigger value="lancamentos" className="gap-2"><ListTree className="h-4 w-4" /> Lançamentos</TabsTrigger>
+          <TabsTrigger value="obras" className="gap-2"><HardHat className="h-4 w-4" /> Obras</TabsTrigger>
           <TabsTrigger value="graficos" className="gap-2"><BarChart3 className="h-4 w-4" /> Análise</TabsTrigger>
           <TabsTrigger value="extratos" className="gap-2"><FileText className="h-4 w-4" /> Extratos</TabsTrigger>
           <TabsTrigger value="relatorio" className="gap-2"><AlertTriangle className="h-4 w-4" /> Relatório</TabsTrigger>
@@ -119,6 +121,10 @@ export default function AuditoriaDetail() {
         
         <TabsContent value="lancamentos" className="space-y-4">
           <LancamentosTable auditoriaId={auditoriaId} />
+        </TabsContent>
+
+        <TabsContent value="obras" className="space-y-4">
+          <ObrasTab auditoriaId={auditoriaId} />
         </TabsContent>
         
         <TabsContent value="graficos">

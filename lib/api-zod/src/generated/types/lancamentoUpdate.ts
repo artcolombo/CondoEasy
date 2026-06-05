@@ -16,4 +16,5 @@ export interface LancamentoUpdate {
   observacao?: string;
   flagDuplicata?: boolean;
   flagAtipico?: boolean;
+  obraId?: number;
 }

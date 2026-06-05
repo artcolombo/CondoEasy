@@ -31,10 +31,15 @@ import type {
   HealthStatus,
   Lancamento,
   LancamentoUpdate,
+  Obra,
+  ObraComLancamentos,
+  ObraInput,
+  ObraUpdate,
   Relatorio,
   Sumario,
   UploadUrlRequest,
-  UploadUrlResponse
+  UploadUrlResponse,
+  VincularLancamentosInput
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -1103,6 +1108,516 @@ export function useGetCategoriaTotais<TData = Awaited<ReturnType<typeof getCateg
 
 
 
+
+export const getListObrasUrl = (auditoriaId: number,) => {
+
+
+
+
+  return `/api/auditorias/${auditoriaId}/obras`
+}
+
+/**
+ * @summary List all obras/projects for an auditoria
+ */
+export const listObras = async (auditoriaId: number, options?: RequestInit): Promise<Obra[]> => {
+
+  return customFetch<Obra[]>(getListObrasUrl(auditoriaId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListObrasQueryKey = (auditoriaId: number,) => {
+    return [
+    `/api/auditorias/${auditoriaId}/obras`
+    ] as const;
+    }
+
+
+export const getListObrasQueryOptions = <TData = Awaited<ReturnType<typeof listObras>>, TError = ErrorType<unknown>>(auditoriaId: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listObras>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListObrasQueryKey(auditoriaId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listObras>>> = ({ signal }) => listObras(auditoriaId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(auditoriaId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listObras>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListObrasQueryResult = NonNullable<Awaited<ReturnType<typeof listObras>>>
+export type ListObrasQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List all obras/projects for an auditoria
+ */
+
+export function useListObras<TData = Awaited<ReturnType<typeof listObras>>, TError = ErrorType<unknown>>(
+ auditoriaId: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listObras>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListObrasQueryOptions(auditoriaId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateObraUrl = (auditoriaId: number,) => {
+
+
+
+
+  return `/api/auditorias/${auditoriaId}/obras`
+}
+
+/**
+ * @summary Create a new obra/project
+ */
+export const createObra = async (auditoriaId: number,
+    obraInput: ObraInput, options?: RequestInit): Promise<Obra> => {
+
+  return customFetch<Obra>(getCreateObraUrl(auditoriaId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      obraInput,)
+  }
+);}
+
+
+
+
+export const getCreateObraMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createObra>>, TError,{auditoriaId: number;data: BodyType<ObraInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createObra>>, TError,{auditoriaId: number;data: BodyType<ObraInput>}, TContext> => {
+
+const mutationKey = ['createObra'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createObra>>, {auditoriaId: number;data: BodyType<ObraInput>}> = (props) => {
+          const {auditoriaId,data} = props ?? {};
+
+          return  createObra(auditoriaId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateObraMutationResult = NonNullable<Awaited<ReturnType<typeof createObra>>>
+    export type CreateObraMutationBody = BodyType<ObraInput>
+    export type CreateObraMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Create a new obra/project
+ */
+export const useCreateObra = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createObra>>, TError,{auditoriaId: number;data: BodyType<ObraInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createObra>>,
+        TError,
+        {auditoriaId: number;data: BodyType<ObraInput>},
+        TContext
+      > => {
+      return useMutation(getCreateObraMutationOptions(options));
+    }
+
+export const getGetObraUrl = (id: number,) => {
+
+
+
+
+  return `/api/obras/${id}`
+}
+
+/**
+ * @summary Get obra with linked lancamentos
+ */
+export const getObra = async (id: number, options?: RequestInit): Promise<ObraComLancamentos> => {
+
+  return customFetch<ObraComLancamentos>(getGetObraUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetObraQueryKey = (id: number,) => {
+    return [
+    `/api/obras/${id}`
+    ] as const;
+    }
+
+
+export const getGetObraQueryOptions = <TData = Awaited<ReturnType<typeof getObra>>, TError = ErrorType<void>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getObra>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetObraQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getObra>>> = ({ signal }) => getObra(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getObra>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetObraQueryResult = NonNullable<Awaited<ReturnType<typeof getObra>>>
+export type GetObraQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get obra with linked lancamentos
+ */
+
+export function useGetObra<TData = Awaited<ReturnType<typeof getObra>>, TError = ErrorType<void>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getObra>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetObraQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getUpdateObraUrl = (id: number,) => {
+
+
+
+
+  return `/api/obras/${id}`
+}
+
+/**
+ * @summary Update an obra
+ */
+export const updateObra = async (id: number,
+    obraUpdate: ObraUpdate, options?: RequestInit): Promise<Obra> => {
+
+  return customFetch<Obra>(getUpdateObraUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      obraUpdate,)
+  }
+);}
+
+
+
+
+export const getUpdateObraMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateObra>>, TError,{id: number;data: BodyType<ObraUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateObra>>, TError,{id: number;data: BodyType<ObraUpdate>}, TContext> => {
+
+const mutationKey = ['updateObra'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateObra>>, {id: number;data: BodyType<ObraUpdate>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateObra(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateObraMutationResult = NonNullable<Awaited<ReturnType<typeof updateObra>>>
+    export type UpdateObraMutationBody = BodyType<ObraUpdate>
+    export type UpdateObraMutationError = ErrorType<void>
+
+    /**
+ * @summary Update an obra
+ */
+export const useUpdateObra = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateObra>>, TError,{id: number;data: BodyType<ObraUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateObra>>,
+        TError,
+        {id: number;data: BodyType<ObraUpdate>},
+        TContext
+      > => {
+      return useMutation(getUpdateObraMutationOptions(options));
+    }
+
+export const getDeleteObraUrl = (id: number,) => {
+
+
+
+
+  return `/api/obras/${id}`
+}
+
+/**
+ * @summary Delete an obra (unlinks all lancamentos)
+ */
+export const deleteObra = async (id: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteObraUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getDeleteObraMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteObra>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteObra>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['deleteObra'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteObra>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteObra(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteObraMutationResult = NonNullable<Awaited<ReturnType<typeof deleteObra>>>
+
+    export type DeleteObraMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Delete an obra (unlinks all lancamentos)
+ */
+export const useDeleteObra = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteObra>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteObra>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteObraMutationOptions(options));
+    }
+
+export const getLiberarObraUrl = (id: number,) => {
+
+
+
+
+  return `/api/obras/${id}/liberar`
+}
+
+/**
+ * @summary Mark obra as concluded and release locked payments
+ */
+export const liberarObra = async (id: number, options?: RequestInit): Promise<Obra> => {
+
+  return customFetch<Obra>(getLiberarObraUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+export const getLiberarObraMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof liberarObra>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof liberarObra>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['liberarObra'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof liberarObra>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  liberarObra(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type LiberarObraMutationResult = NonNullable<Awaited<ReturnType<typeof liberarObra>>>
+
+    export type LiberarObraMutationError = ErrorType<void>
+
+    /**
+ * @summary Mark obra as concluded and release locked payments
+ */
+export const useLiberarObra = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof liberarObra>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof liberarObra>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getLiberarObraMutationOptions(options));
+    }
+
+export const getVincularLancamentosUrl = (id: number,) => {
+
+
+
+
+  return `/api/obras/${id}/vincular-lancamentos`
+}
+
+/**
+ * @summary Link lancamentos to an obra and optionally lock payments
+ */
+export const vincularLancamentos = async (id: number,
+    vincularLancamentosInput: VincularLancamentosInput, options?: RequestInit): Promise<ObraComLancamentos> => {
+
+  return customFetch<ObraComLancamentos>(getVincularLancamentosUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      vincularLancamentosInput,)
+  }
+);}
+
+
+
+
+export const getVincularLancamentosMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof vincularLancamentos>>, TError,{id: number;data: BodyType<VincularLancamentosInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof vincularLancamentos>>, TError,{id: number;data: BodyType<VincularLancamentosInput>}, TContext> => {
+
+const mutationKey = ['vincularLancamentos'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof vincularLancamentos>>, {id: number;data: BodyType<VincularLancamentosInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  vincularLancamentos(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type VincularLancamentosMutationResult = NonNullable<Awaited<ReturnType<typeof vincularLancamentos>>>
+    export type VincularLancamentosMutationBody = BodyType<VincularLancamentosInput>
+    export type VincularLancamentosMutationError = ErrorType<void>
+
+    /**
+ * @summary Link lancamentos to an obra and optionally lock payments
+ */
+export const useVincularLancamentos = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof vincularLancamentos>>, TError,{id: number;data: BodyType<VincularLancamentosInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof vincularLancamentos>>,
+        TError,
+        {id: number;data: BodyType<VincularLancamentosInput>},
+        TContext
+      > => {
+      return useMutation(getVincularLancamentosMutationOptions(options));
+    }
 
 export const getGetAlertasUrl = (auditoriaId: number,) => {
 

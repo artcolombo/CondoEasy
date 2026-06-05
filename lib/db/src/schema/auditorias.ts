@@ -34,10 +34,30 @@ export const insertExtratoSchema = createInsertSchema(extratosTable).omit({ id: 
 export type InsertExtrato = z.infer<typeof insertExtratoSchema>;
 export type Extrato = typeof extratosTable.$inferSelect;
 
+export const obrasTable = pgTable("obras", {
+  id: serial("id").primaryKey(),
+  auditoriaId: integer("auditoria_id").notNull().references(() => auditoriasTable.id, { onDelete: "cascade" }),
+  nome: text("nome").notNull(),
+  descricao: text("descricao"),
+  fornecedor: text("fornecedor"),
+  valorContratado: text("valor_contratado").notNull(),
+  status: text("status").notNull().default("planejada"),
+  dataInicio: text("data_inicio"),
+  dataPrevisaoFim: text("data_previsao_fim"),
+  dataFim: text("data_fim"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()),
+});
+
+export const insertObraSchema = createInsertSchema(obrasTable).omit({ id: true, createdAt: true, updatedAt: true });
+export type InsertObra = z.infer<typeof insertObraSchema>;
+export type Obra = typeof obrasTable.$inferSelect;
+
 export const lancamentosTable = pgTable("lancamentos", {
   id: serial("id").primaryKey(),
   extratoId: integer("extrato_id").notNull().references(() => extratosTable.id, { onDelete: "cascade" }),
   auditoriaId: integer("auditoria_id").notNull().references(() => auditoriasTable.id, { onDelete: "cascade" }),
+  obraId: integer("obra_id").references(() => obrasTable.id, { onDelete: "set null" }),
   data: text("data").notNull(),
   historico: text("historico").notNull(),
   valor: text("valor").notNull(),

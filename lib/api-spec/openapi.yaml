@@ -16,6 +16,8 @@ tags:
     description: Bank statement uploads
   - name: lancamentos
     description: Financial transactions
+  - name: obras
+    description: Projects and works with payment locking
   - name: relatorios
     description: Audit reports and summaries
   - name: Storage
@@ -296,6 +298,157 @@ paths:
                 items:
                   $ref: "#/components/schemas/CategoriaTotalItem"
 
+  /auditorias/{auditoriaId}/obras:
+    get:
+      operationId: listObras
+      tags: [obras]
+      summary: List all obras/projects for an auditoria
+      parameters:
+        - name: auditoriaId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of obras
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Obra"
+    post:
+      operationId: createObra
+      tags: [obras]
+      summary: Create a new obra/project
+      parameters:
+        - name: auditoriaId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ObraInput"
+      responses:
+        "201":
+          description: Created obra
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Obra"
+
+  /obras/{id}:
+    get:
+      operationId: getObra
+      tags: [obras]
+      summary: Get obra with linked lancamentos
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Obra with lancamentos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ObraComLancamentos"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateObra
+      tags: [obras]
+      summary: Update an obra
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ObraUpdate"
+      responses:
+        "200":
+          description: Updated obra
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Obra"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteObra
+      tags: [obras]
+      summary: Delete an obra (unlinks all lancamentos)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /obras/{id}/liberar:
+    post:
+      operationId: liberarObra
+      tags: [obras]
+      summary: Mark obra as concluded and release locked payments
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Obra liberada com lancamentos desbloqueados
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Obra"
+        "404":
+          description: Not found
+
+  /obras/{id}/vincular-lancamentos:
+    post:
+      operationId: vincularLancamentos
+      tags: [obras]
+      summary: Link lancamentos to an obra and optionally lock payments
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VincularLancamentosInput"
+      responses:
+        "200":
+          description: Obra with updated lancamentos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ObraComLancamentos"
+        "404":
+          description: Not found
+
   /auditorias/{auditoriaId}/alertas:
     get:
       operationId: getAlertas
@@ -548,7 +701,7 @@ components:
           enum: [agua, energia, elevadores, limpeza, seguranca, manutencao, tributos, fornecedores, folha_pagamento, outros]
         statusAuditoria:
           type: string
-          enum: [pendente, conciliado, divergente]
+          enum: [pendente, conciliado, divergente, travado]
         comprovanteUrl:
           type: ["string", "null"]
         comprovanteValor:
@@ -559,6 +712,8 @@ components:
           type: boolean
         flagAtipico:
           type: boolean
+        obraId:
+          type: ["integer", "null"]
         createdAt:
           type: string
           format: date-time
@@ -587,7 +742,7 @@ components:
           enum: [agua, energia, elevadores, limpeza, seguranca, manutencao, tributos, fornecedores, folha_pagamento, outros]
         statusAuditoria:
           type: string
-          enum: [pendente, conciliado, divergente]
+          enum: [pendente, conciliado, divergente, travado]
         comprovanteUrl:
           type: string
         comprovanteValor:
@@ -598,6 +753,8 @@ components:
           type: boolean
         flagAtipico:
           type: boolean
+        obraId:
+          type: integer
 
     Sumario:
       type: object
@@ -702,6 +859,130 @@ components:
           format: uri
         objectPath:
           type: string
+
+    Obra:
+      type: object
+      required: [id, auditoriaId, nome, valorContratado, status, totalVinculado, createdAt]
+      properties:
+        id:
+          type: integer
+        auditoriaId:
+          type: integer
+        nome:
+          type: string
+        descricao:
+          type: ["string", "null"]
+        fornecedor:
+          type: ["string", "null"]
+        valorContratado:
+          type: number
+        status:
+          type: string
+          enum: [planejada, em_andamento, concluida, cancelada]
+        dataInicio:
+          type: ["string", "null"]
+        dataPrevisaoFim:
+          type: ["string", "null"]
+        dataFim:
+          type: ["string", "null"]
+        totalVinculado:
+          type: number
+        lancamentosCount:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+
+    ObraComLancamentos:
+      type: object
+      required: [id, auditoriaId, nome, valorContratado, status, totalVinculado, createdAt, lancamentos]
+      properties:
+        id:
+          type: integer
+        auditoriaId:
+          type: integer
+        nome:
+          type: string
+        descricao:
+          type: ["string", "null"]
+        fornecedor:
+          type: ["string", "null"]
+        valorContratado:
+          type: number
+        status:
+          type: string
+          enum: [planejada, em_andamento, concluida, cancelada]
+        dataInicio:
+          type: ["string", "null"]
+        dataPrevisaoFim:
+          type: ["string", "null"]
+        dataFim:
+          type: ["string", "null"]
+        totalVinculado:
+          type: number
+        lancamentosCount:
+          type: integer
+        lancamentos:
+          type: array
+          items:
+            $ref: "#/components/schemas/Lancamento"
+        createdAt:
+          type: string
+          format: date-time
+
+    ObraInput:
+      type: object
+      required: [nome, valorContratado]
+      properties:
+        nome:
+          type: string
+          minLength: 1
+        descricao:
+          type: string
+        fornecedor:
+          type: string
+        valorContratado:
+          type: number
+          minimum: 0
+        dataInicio:
+          type: string
+        dataPrevisaoFim:
+          type: string
+
+    ObraUpdate:
+      type: object
+      properties:
+        nome:
+          type: string
+          minLength: 1
+        descricao:
+          type: string
+        fornecedor:
+          type: string
+        valorContratado:
+          type: number
+          minimum: 0
+        status:
+          type: string
+          enum: [planejada, em_andamento, concluida, cancelada]
+        dataInicio:
+          type: string
+        dataPrevisaoFim:
+          type: string
+        dataFim:
+          type: string
+
+    VincularLancamentosInput:
+      type: object
+      required: [lancamentoIds]
+      properties:
+        lancamentoIds:
+          type: array
+          items:
+            type: integer
+        travar:
+          type: boolean
+          description: If true, set statusAuditoria to 'travado' on linked lancamentos
 
     ErrorEnvelope:
       type: object

@@ -148,12 +148,13 @@ export const GetExtratoResponse = zod.object({
   "valor": zod.number(),
   "tipo": zod.enum(['credito', 'debito']),
   "categoria": zod.enum(['agua', 'energia', 'elevadores', 'limpeza', 'seguranca', 'manutencao', 'tributos', 'fornecedores', 'folha_pagamento', 'outros']),
-  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente']),
+  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente', 'travado']),
   "comprovanteUrl": zod.string().nullish(),
   "comprovanteValor": zod.number().nullish(),
   "observacao": zod.string().nullish(),
   "flagDuplicata": zod.boolean(),
   "flagAtipico": zod.boolean(),
+  "obraId": zod.number().nullish(),
   "createdAt": zod.coerce.date()
 }))
 })
@@ -184,12 +185,13 @@ export const ListLancamentosResponseItem = zod.object({
   "valor": zod.number(),
   "tipo": zod.enum(['credito', 'debito']),
   "categoria": zod.enum(['agua', 'energia', 'elevadores', 'limpeza', 'seguranca', 'manutencao', 'tributos', 'fornecedores', 'folha_pagamento', 'outros']),
-  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente']),
+  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente', 'travado']),
   "comprovanteUrl": zod.string().nullish(),
   "comprovanteValor": zod.number().nullish(),
   "observacao": zod.string().nullish(),
   "flagDuplicata": zod.boolean(),
   "flagAtipico": zod.boolean(),
+  "obraId": zod.number().nullish(),
   "createdAt": zod.coerce.date()
 })
 export const ListLancamentosResponse = zod.array(ListLancamentosResponseItem)
@@ -204,12 +206,13 @@ export const UpdateLancamentoParams = zod.object({
 
 export const UpdateLancamentoBody = zod.object({
   "categoria": zod.enum(['agua', 'energia', 'elevadores', 'limpeza', 'seguranca', 'manutencao', 'tributos', 'fornecedores', 'folha_pagamento', 'outros']).optional(),
-  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente']).optional(),
+  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente', 'travado']).optional(),
   "comprovanteUrl": zod.string().optional(),
   "comprovanteValor": zod.number().optional(),
   "observacao": zod.string().optional(),
   "flagDuplicata": zod.boolean().optional(),
-  "flagAtipico": zod.boolean().optional()
+  "flagAtipico": zod.boolean().optional(),
+  "obraId": zod.number().optional()
 })
 
 export const UpdateLancamentoResponse = zod.object({
@@ -221,12 +224,13 @@ export const UpdateLancamentoResponse = zod.object({
   "valor": zod.number(),
   "tipo": zod.enum(['credito', 'debito']),
   "categoria": zod.enum(['agua', 'energia', 'elevadores', 'limpeza', 'seguranca', 'manutencao', 'tributos', 'fornecedores', 'folha_pagamento', 'outros']),
-  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente']),
+  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente', 'travado']),
   "comprovanteUrl": zod.string().nullish(),
   "comprovanteValor": zod.number().nullish(),
   "observacao": zod.string().nullish(),
   "flagDuplicata": zod.boolean(),
   "flagAtipico": zod.boolean(),
+  "obraId": zod.number().nullish(),
   "createdAt": zod.coerce.date()
 })
 
@@ -276,12 +280,13 @@ export const GetRelatorioResponse = zod.object({
   "valor": zod.number(),
   "tipo": zod.enum(['credito', 'debito']),
   "categoria": zod.enum(['agua', 'energia', 'elevadores', 'limpeza', 'seguranca', 'manutencao', 'tributos', 'fornecedores', 'folha_pagamento', 'outros']),
-  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente']),
+  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente', 'travado']),
   "comprovanteUrl": zod.string().nullish(),
   "comprovanteValor": zod.number().nullish(),
   "observacao": zod.string().nullish(),
   "flagDuplicata": zod.boolean(),
   "flagAtipico": zod.boolean(),
+  "obraId": zod.number().nullish(),
   "createdAt": zod.coerce.date()
 })),
   "atipicos": zod.array(zod.object({
@@ -293,12 +298,13 @@ export const GetRelatorioResponse = zod.object({
   "valor": zod.number(),
   "tipo": zod.enum(['credito', 'debito']),
   "categoria": zod.enum(['agua', 'energia', 'elevadores', 'limpeza', 'seguranca', 'manutencao', 'tributos', 'fornecedores', 'folha_pagamento', 'outros']),
-  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente']),
+  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente', 'travado']),
   "comprovanteUrl": zod.string().nullish(),
   "comprovanteValor": zod.number().nullish(),
   "observacao": zod.string().nullish(),
   "flagDuplicata": zod.boolean(),
   "flagAtipico": zod.boolean(),
+  "obraId": zod.number().nullish(),
   "createdAt": zod.coerce.date()
 })),
   "semDocumento": zod.array(zod.object({
@@ -310,12 +316,13 @@ export const GetRelatorioResponse = zod.object({
   "valor": zod.number(),
   "tipo": zod.enum(['credito', 'debito']),
   "categoria": zod.enum(['agua', 'energia', 'elevadores', 'limpeza', 'seguranca', 'manutencao', 'tributos', 'fornecedores', 'folha_pagamento', 'outros']),
-  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente']),
+  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente', 'travado']),
   "comprovanteUrl": zod.string().nullish(),
   "comprovanteValor": zod.number().nullish(),
   "observacao": zod.string().nullish(),
   "flagDuplicata": zod.boolean(),
   "flagAtipico": zod.boolean(),
+  "obraId": zod.number().nullish(),
   "createdAt": zod.coerce.date()
 })),
   "resumo": zod.object({
@@ -355,6 +362,214 @@ export const GetCategoriaTotaisResponse = zod.array(GetCategoriaTotaisResponseIt
 
 
 /**
+ * @summary List all obras/projects for an auditoria
+ */
+export const ListObrasParams = zod.object({
+  "auditoriaId": zod.coerce.number()
+})
+
+export const ListObrasResponseItem = zod.object({
+  "id": zod.number(),
+  "auditoriaId": zod.number(),
+  "nome": zod.string(),
+  "descricao": zod.string().nullish(),
+  "fornecedor": zod.string().nullish(),
+  "valorContratado": zod.number(),
+  "status": zod.enum(['planejada', 'em_andamento', 'concluida', 'cancelada']),
+  "dataInicio": zod.string().nullish(),
+  "dataPrevisaoFim": zod.string().nullish(),
+  "dataFim": zod.string().nullish(),
+  "totalVinculado": zod.number(),
+  "lancamentosCount": zod.number().optional(),
+  "createdAt": zod.coerce.date()
+})
+export const ListObrasResponse = zod.array(ListObrasResponseItem)
+
+
+/**
+ * @summary Create a new obra/project
+ */
+export const CreateObraParams = zod.object({
+  "auditoriaId": zod.coerce.number()
+})
+
+
+export const createObraBodyValorContratadoMin = 0;
+
+
+
+export const CreateObraBody = zod.object({
+  "nome": zod.string().min(1),
+  "descricao": zod.string().optional(),
+  "fornecedor": zod.string().optional(),
+  "valorContratado": zod.number().min(createObraBodyValorContratadoMin),
+  "dataInicio": zod.string().optional(),
+  "dataPrevisaoFim": zod.string().optional()
+})
+
+
+/**
+ * @summary Get obra with linked lancamentos
+ */
+export const GetObraParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetObraResponse = zod.object({
+  "id": zod.number(),
+  "auditoriaId": zod.number(),
+  "nome": zod.string(),
+  "descricao": zod.string().nullish(),
+  "fornecedor": zod.string().nullish(),
+  "valorContratado": zod.number(),
+  "status": zod.enum(['planejada', 'em_andamento', 'concluida', 'cancelada']),
+  "dataInicio": zod.string().nullish(),
+  "dataPrevisaoFim": zod.string().nullish(),
+  "dataFim": zod.string().nullish(),
+  "totalVinculado": zod.number(),
+  "lancamentosCount": zod.number().optional(),
+  "lancamentos": zod.array(zod.object({
+  "id": zod.number(),
+  "extratoId": zod.number(),
+  "auditoriaId": zod.number(),
+  "data": zod.string(),
+  "historico": zod.string(),
+  "valor": zod.number(),
+  "tipo": zod.enum(['credito', 'debito']),
+  "categoria": zod.enum(['agua', 'energia', 'elevadores', 'limpeza', 'seguranca', 'manutencao', 'tributos', 'fornecedores', 'folha_pagamento', 'outros']),
+  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente', 'travado']),
+  "comprovanteUrl": zod.string().nullish(),
+  "comprovanteValor": zod.number().nullish(),
+  "observacao": zod.string().nullish(),
+  "flagDuplicata": zod.boolean(),
+  "flagAtipico": zod.boolean(),
+  "obraId": zod.number().nullish(),
+  "createdAt": zod.coerce.date()
+})),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Update an obra
+ */
+export const UpdateObraParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+
+export const updateObraBodyValorContratadoMin = 0;
+
+
+
+export const UpdateObraBody = zod.object({
+  "nome": zod.string().min(1).optional(),
+  "descricao": zod.string().optional(),
+  "fornecedor": zod.string().optional(),
+  "valorContratado": zod.number().min(updateObraBodyValorContratadoMin).optional(),
+  "status": zod.enum(['planejada', 'em_andamento', 'concluida', 'cancelada']).optional(),
+  "dataInicio": zod.string().optional(),
+  "dataPrevisaoFim": zod.string().optional(),
+  "dataFim": zod.string().optional()
+})
+
+export const UpdateObraResponse = zod.object({
+  "id": zod.number(),
+  "auditoriaId": zod.number(),
+  "nome": zod.string(),
+  "descricao": zod.string().nullish(),
+  "fornecedor": zod.string().nullish(),
+  "valorContratado": zod.number(),
+  "status": zod.enum(['planejada', 'em_andamento', 'concluida', 'cancelada']),
+  "dataInicio": zod.string().nullish(),
+  "dataPrevisaoFim": zod.string().nullish(),
+  "dataFim": zod.string().nullish(),
+  "totalVinculado": zod.number(),
+  "lancamentosCount": zod.number().optional(),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Delete an obra (unlinks all lancamentos)
+ */
+export const DeleteObraParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+
+/**
+ * @summary Mark obra as concluded and release locked payments
+ */
+export const LiberarObraParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const LiberarObraResponse = zod.object({
+  "id": zod.number(),
+  "auditoriaId": zod.number(),
+  "nome": zod.string(),
+  "descricao": zod.string().nullish(),
+  "fornecedor": zod.string().nullish(),
+  "valorContratado": zod.number(),
+  "status": zod.enum(['planejada', 'em_andamento', 'concluida', 'cancelada']),
+  "dataInicio": zod.string().nullish(),
+  "dataPrevisaoFim": zod.string().nullish(),
+  "dataFim": zod.string().nullish(),
+  "totalVinculado": zod.number(),
+  "lancamentosCount": zod.number().optional(),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Link lancamentos to an obra and optionally lock payments
+ */
+export const VincularLancamentosParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const VincularLancamentosBody = zod.object({
+  "lancamentoIds": zod.array(zod.number()),
+  "travar": zod.boolean().optional().describe('If true, set statusAuditoria to \'travado\' on linked lancamentos')
+})
+
+export const VincularLancamentosResponse = zod.object({
+  "id": zod.number(),
+  "auditoriaId": zod.number(),
+  "nome": zod.string(),
+  "descricao": zod.string().nullish(),
+  "fornecedor": zod.string().nullish(),
+  "valorContratado": zod.number(),
+  "status": zod.enum(['planejada', 'em_andamento', 'concluida', 'cancelada']),
+  "dataInicio": zod.string().nullish(),
+  "dataPrevisaoFim": zod.string().nullish(),
+  "dataFim": zod.string().nullish(),
+  "totalVinculado": zod.number(),
+  "lancamentosCount": zod.number().optional(),
+  "lancamentos": zod.array(zod.object({
+  "id": zod.number(),
+  "extratoId": zod.number(),
+  "auditoriaId": zod.number(),
+  "data": zod.string(),
+  "historico": zod.string(),
+  "valor": zod.number(),
+  "tipo": zod.enum(['credito', 'debito']),
+  "categoria": zod.enum(['agua', 'energia', 'elevadores', 'limpeza', 'seguranca', 'manutencao', 'tributos', 'fornecedores', 'folha_pagamento', 'outros']),
+  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente', 'travado']),
+  "comprovanteUrl": zod.string().nullish(),
+  "comprovanteValor": zod.number().nullish(),
+  "observacao": zod.string().nullish(),
+  "flagDuplicata": zod.boolean(),
+  "flagAtipico": zod.boolean(),
+  "obraId": zod.number().nullish(),
+  "createdAt": zod.coerce.date()
+})),
+  "createdAt": zod.coerce.date()
+})
+
+
+/**
  * @summary Get all active audit alerts for an auditoria
  */
 export const GetAlertasParams = zod.object({
@@ -374,12 +589,13 @@ export const GetAlertasResponseItem = zod.object({
   "valor": zod.number(),
   "tipo": zod.enum(['credito', 'debito']),
   "categoria": zod.enum(['agua', 'energia', 'elevadores', 'limpeza', 'seguranca', 'manutencao', 'tributos', 'fornecedores', 'folha_pagamento', 'outros']),
-  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente']),
+  "statusAuditoria": zod.enum(['pendente', 'conciliado', 'divergente', 'travado']),
   "comprovanteUrl": zod.string().nullish(),
   "comprovanteValor": zod.number().nullish(),
   "observacao": zod.string().nullish(),
   "flagDuplicata": zod.boolean(),
   "flagAtipico": zod.boolean(),
+  "obraId": zod.number().nullish(),
   "createdAt": zod.coerce.date()
 })).optional()
 })

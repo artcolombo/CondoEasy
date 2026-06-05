@@ -27,5 +27,7 @@ export interface Lancamento {
   observacao?: string | null;
   flagDuplicata: boolean;
   flagAtipico: boolean;
+  /** @nullable */
+  obraId?: number | null;
   createdAt: Date;
 }

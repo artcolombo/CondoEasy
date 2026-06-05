@@ -56,6 +56,7 @@ router.patch("/lancamentos/:id", async (req, res): Promise<void> => {
   if (body.data.statusAuditoria !== undefined) updateData.statusAuditoria = body.data.statusAuditoria;
   if (body.data.comprovanteUrl !== undefined) updateData.comprovanteUrl = body.data.comprovanteUrl;
   if (body.data.comprovanteValor !== undefined) updateData.comprovanteValor = String(body.data.comprovanteValor);
+  if ("obraId" in body.data && body.data.obraId !== undefined) updateData.obraId = body.data.obraId;
 
   // Auto-detect divergence: if comprovante value differs from lancamento value by >0.01
   if (body.data.comprovanteUrl !== undefined && body.data.comprovanteValor !== undefined) {

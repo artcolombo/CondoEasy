@@ -13,4 +13,5 @@ export const LancamentoStatusAuditoria = {
   pendente: 'pendente',
   conciliado: 'conciliado',
   divergente: 'divergente',
+  travado: 'travado',
 } as const;

@@ -126,6 +126,7 @@ export const LancamentoStatusAuditoria = {
   pendente: 'pendente',
   conciliado: 'conciliado',
   divergente: 'divergente',
+  travado: 'travado',
 } as const;
 
 export interface Lancamento {
@@ -146,6 +147,8 @@ export interface Lancamento {
   observacao?: string | null;
   flagDuplicata: boolean;
   flagAtipico: boolean;
+  /** @nullable */
+  obraId?: number | null;
   createdAt: string;
 }
 
@@ -186,6 +189,7 @@ export const LancamentoUpdateStatusAuditoria = {
   pendente: 'pendente',
   conciliado: 'conciliado',
   divergente: 'divergente',
+  travado: 'travado',
 } as const;
 
 export interface LancamentoUpdate {
@@ -196,6 +200,7 @@ export interface LancamentoUpdate {
   observacao?: string;
   flagDuplicata?: boolean;
   flagAtipico?: boolean;
+  obraId?: number;
 }
 
 export interface CategoriaTotalItem {
@@ -256,6 +261,109 @@ export interface UploadUrlRequest {
 export interface UploadUrlResponse {
   uploadURL: string;
   objectPath: string;
+}
+
+export type ObraStatus = typeof ObraStatus[keyof typeof ObraStatus];
+
+
+export const ObraStatus = {
+  planejada: 'planejada',
+  em_andamento: 'em_andamento',
+  concluida: 'concluida',
+  cancelada: 'cancelada',
+} as const;
+
+export interface Obra {
+  id: number;
+  auditoriaId: number;
+  nome: string;
+  /** @nullable */
+  descricao?: string | null;
+  /** @nullable */
+  fornecedor?: string | null;
+  valorContratado: number;
+  status: ObraStatus;
+  /** @nullable */
+  dataInicio?: string | null;
+  /** @nullable */
+  dataPrevisaoFim?: string | null;
+  /** @nullable */
+  dataFim?: string | null;
+  totalVinculado: number;
+  lancamentosCount?: number;
+  createdAt: string;
+}
+
+export type ObraComLancamentosStatus = typeof ObraComLancamentosStatus[keyof typeof ObraComLancamentosStatus];
+
+
+export const ObraComLancamentosStatus = {
+  planejada: 'planejada',
+  em_andamento: 'em_andamento',
+  concluida: 'concluida',
+  cancelada: 'cancelada',
+} as const;
+
+export interface ObraComLancamentos {
+  id: number;
+  auditoriaId: number;
+  nome: string;
+  /** @nullable */
+  descricao?: string | null;
+  /** @nullable */
+  fornecedor?: string | null;
+  valorContratado: number;
+  status: ObraComLancamentosStatus;
+  /** @nullable */
+  dataInicio?: string | null;
+  /** @nullable */
+  dataPrevisaoFim?: string | null;
+  /** @nullable */
+  dataFim?: string | null;
+  totalVinculado: number;
+  lancamentosCount?: number;
+  lancamentos: Lancamento[];
+  createdAt: string;
+}
+
+export interface ObraInput {
+  /** @minLength 1 */
+  nome: string;
+  descricao?: string;
+  fornecedor?: string;
+  /** @minimum 0 */
+  valorContratado: number;
+  dataInicio?: string;
+  dataPrevisaoFim?: string;
+}
+
+export type ObraUpdateStatus = typeof ObraUpdateStatus[keyof typeof ObraUpdateStatus];
+
+
+export const ObraUpdateStatus = {
+  planejada: 'planejada',
+  em_andamento: 'em_andamento',
+  concluida: 'concluida',
+  cancelada: 'cancelada',
+} as const;
+
+export interface ObraUpdate {
+  /** @minLength 1 */
+  nome?: string;
+  descricao?: string;
+  fornecedor?: string;
+  /** @minimum 0 */
+  valorContratado?: number;
+  status?: ObraUpdateStatus;
+  dataInicio?: string;
+  dataPrevisaoFim?: string;
+  dataFim?: string;
+}
+
+export interface VincularLancamentosInput {
+  lancamentoIds: number[];
+  /** If true, set statusAuditoria to 'travado' on linked lancamentos */
+  travar?: boolean;
 }
 
 export interface ErrorEnvelope {
